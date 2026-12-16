@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <meta name="theme-color" content="#F7B1A9">
+  <meta name="author" content="{{NOME}} · {{CRN}}">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="{{NOME}} · Nutricionista Materno-Infantil">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta property="og:image" content="{{SITE_URL}}/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vitória Ribeiro, nutricionista materno-infantil, sorrindo ao lado do logo de morango com coroa">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:image" content="{{SITE_URL}}/og-image.jpg">
+
+  <!-- Ícones -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Performance: fontes e imagem do hero -->
+  <link rel="preload" href="/assets/fonts/akshar.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" href="/assets/img/vitoria-hero-609.avif"
+        imagesrcset="/assets/img/vitoria-hero-420.avif 420w, /assets/img/vitoria-hero-609.avif 609w"
+        imagesizes="(min-width: 960px) 520px, 92vw" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/site.css">
+
+  <!-- Dados estruturados (SEO + GEO). FAQPage é gerado no build a partir da seção FAQ. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "{{SITE_URL}}/#vitoria",
+        "name": "{{NOME}}",
+        "jobTitle": "Nutricionista materno-infantil",
+        "description": "{{NOME}} é nutricionista materno-infantil ({{CRN}}) em {{LOCAL}}, com atendimento a gestantes, bebês e crianças e projetos de educação nutricional em escolas (Magia de Nutrir / Programa NutriCrescer).",
+        "image": "{{SITE_URL}}/assets/img/vitoria-retrato-900.webp",
+        "url": "{{SITE_URL}}/",
+        "email": "mailto:{{EMAIL}}",
+        "telephone": "{{TEL_E164}}",
+        "knowsAbout": ["Nutrição materno-infantil", "Nutrição na gestação", "Introdução alimentar", "BLW", "Seletividade alimentar infantil", "Educação alimentar e nutricional nas escolas"],
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Registro profissional",
+          "name": "{{CRN}}",
+          "recognizedBy": { "@type": "Organization", "name": "Conselho Regional de Nutricionistas da 3ª Região (CRN-3)" }
+        },
+        "worksFor": { "@id": "{{SITE_URL}}/#consultorio" },
+        "sameAs": ["{{IG_CLINICO_URL}}", "{{IG_ESCOLAS_URL}}", "{{TIKTOK_URL}}", "{{LINKEDIN}}"]
+      },
+      {
+        "@type": "MedicalBusiness",
+        "@id": "{{SITE_URL}}/#consultorio",
+        "name": "{{NOME}} · Nutricionista Materno-Infantil",
+        "url": "{{SITE_URL}}/",
+        "logo": "{{SITE_URL}}/favicon-512.png",
+        "image": "{{SITE_URL}}/og-image.jpg",
+        "telephone": "{{TEL_E164}}",
+        "email": "{{EMAIL}}",
+        "medicalSpecialty": "Nutrition",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "{{ENDERECO}}",
+          "addressLocality": "{{CIDADE}}",
+          "addressRegion": "{{UF}}",
+          "postalCode": "{{CEP}}",
+          "addressCountry": "BR"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "{{CIDADE}}" },
+          { "@type": "Country", "name": "Brasil", "description": "Atendimento online" }
+        ],
+        "openingHours": "{{HORARIO}}",
+        "founder": { "@id": "{{SITE_URL}}/#vitoria" },
+        "sameAs": ["{{IG_CLINICO_URL}}", "{{IG_ESCOLAS_URL}}"]
+      },
+      { "@type": "Service", "name": "Pré-natal nutricional", "serviceType": "Acompanhamento nutricional na gestação e amamentação", "provider": { "@id": "{{SITE_URL}}/#consultorio" }, "areaServed": "BR", "url": "{{SITE_URL}}/#atendimento" },
+      { "@type": "Service", "name": "Introdução alimentar e BLW", "serviceType": "Orientação de introdução alimentar para bebês a partir dos 6 meses", "provider": { "@id": "{{SITE_URL}}/#consultorio" }, "areaServed": "BR", "url": "{{SITE_URL}}/#atendimento" },
+      { "@type": "Service", "name": "Seletividade alimentar infantil", "serviceType": "Acompanhamento de crianças com recusa e seletividade alimentar", "provider": { "@id": "{{SITE_URL}}/#consultorio" }, "areaServed": "BR", "url": "{{SITE_URL}}/#atendimento" },
+      { "@type": "Service", "name": "Acompanhamento nutricional infantil", "serviceType": "Consulta nutricional para crianças de 0 a 12 anos", "provider": { "@id": "{{SITE_URL}}/#consultorio" }, "areaServed": "BR", "url": "{{SITE_URL}}/#atendimento" },
+      { "@type": "Service", "name": "Magia de Nutrir · Oficinas de educação nutricional em escolas", "serviceType": "Educação alimentar e nutricional lúdica para escolas, oficinas e eventos (Programa NutriCrescer)", "provider": { "@id": "{{SITE_URL}}/#vitoria" }, "areaServed": { "@type": "City", "name": "{{CIDADE}}" }, "audience": { "@type": "EducationalAudience", "educationalRole": "Escolas, CEIs e instituições" }, "url": "{{SITE_URL}}/#escolas", "sameAs": "{{IG_ESCOLAS_URL}}" },
+      { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{SITE_URL}}/" } ] },
+      { "@type": "WebSite", "@id": "{{SITE_URL}}/#site", "url": "{{SITE_URL}}/", "name": "{{NOME}} · Nutricionista Materno-Infantil", "inLanguage": "pt-BR" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">{{FAQ_JSONLD}}</script>
+</head>
+
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.84Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.96-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.2 3.7c1.56.68 2.18.73 2.96.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.3Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 3.8c2.7 0 3 0 4 .06 2.7.12 4 1.42 4.1 4.1.05 1.06.06 1.37.06 4.04s0 2.99-.06 4.04c-.12 2.68-1.4 3.98-4.1 4.1-1.06.05-1.37.06-4.04.06s-2.98 0-4.04-.06c-2.7-.12-3.98-1.42-4.1-4.1C3.8 15 3.8 14.67 3.8 12s0-2.98.06-4.04C3.98 5.27 5.28 3.98 7.96 3.86 9.02 3.81 9.33 3.8 12 3.8ZM12 2c-2.72 0-3.06 0-4.13.06-3.63.17-5.65 2.18-5.81 5.81C2 8.94 2 9.28 2 12s0 3.06.06 4.13c.17 3.63 2.18 5.65 5.81 5.81 1.07.05 1.41.06 4.13.06s3.06 0 4.13-.06c3.62-.17 5.65-2.18 5.81-5.81.05-1.07.06-1.41.06-4.13s0-3.06-.06-4.13c-.16-3.62-2.18-5.65-5.81-5.81C15.06 2 14.72 2 12 2Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-6 6 6-6 6"/></symbol>
+    <symbol id="i-gestante" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="9" r="5"/><path d="M19 16c-3 3-4 8-3 12l2 3v12M26 16c2 2 3 4 3 6 6 1 9 6 8 11-1 4-5 6-9 5l-2 5"/><path d="M29 28c2 0 3 2 3 3"/></g></symbol>
+    <symbol id="i-colher" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h36a18 18 0 0 1-36 0Z"/><path d="M14 24c0-4 3-7 6-7M27 18c2-4 6-6 10-6"/><circle cx="37" cy="10" r="3"/></g></symbol>
+    <symbol id="i-prato" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="15"/><circle cx="24" cy="26" r="8"/><path d="M6 6v10a3 3 0 0 0 3 3v23M12 6v10a3 3 0 0 1-3 3M42 6c-3 2-4 7-4 12h4v24"/></g></symbol>
+    <symbol id="i-cresc" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 42V6h8v36M10 12h4M10 18h5M10 24h4M10 30h5M10 36h4"/><circle cx="31" cy="14" r="4"/><path d="M31 18v13m0 0-5 11m5-11 5 11M24 24l7-3 7 3"/></g></symbol>
+    <symbol id="i-oficina" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32M12 40V20l12-8 12 8v20"/><path d="M20 40v-9h8v9"/><path d="M24 4c2 2 2 5 0 8-2-3-2-6 0-8Z"/></g></symbol>
+    <symbol id="i-palestra" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="36" height="22" rx="3"/><path d="M14 20l6-6 5 4 8-7M24 28v8m-8 6 8-6 8 6"/></g></symbol>
+    <symbol id="i-cardapio" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="28" height="38" rx="3"/><path d="M17 14h14M17 21h14M17 28h9"/><circle cx="31" cy="34" r="3"/></g></symbol>
+    <symbol id="i-evento" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40 20 12l16 16L8 40Z"/><path d="M28 8c2 0 3 2 3 4M38 14c0 2 2 3 4 3M36 6l2-2M42 22h2"/></g></symbol>
+    <symbol id="i-horta" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40h36M24 40V22"/><path d="M24 26c-8 0-12-6-12-12 8 0 12 5 12 12ZM24 22c0-8 5-12 12-12 0 7-4 12-12 12Z"/></g></symbol>
+    <symbol id="i-morango" viewBox="0 0 48 48"><path fill="#F7B1A9" d="M24 14c10 0 17 4 15 13-2 10-9 17-15 17S11 37 9 27C7 18 14 14 24 14Z"/><path fill="#6BA23A" d="M15 13c3-3 6-2 9 0 3-2 6-3 9 0-3 3-6 3-9 2-3 1-6 1-9-2Z"/><g fill="#B8433A"><circle cx="18" cy="24" r="1.3"/><circle cx="26" cy="22" r="1.3"/><circle cx="31" cy="28" r="1.3"/><circle cx="22" cy="31" r="1.3"/><circle cx="27" cy="36" r="1.3"/><circle cx="16" cy="32" r="1.3"/></g></symbol>
+  </svg>
+
+  <!-- 1. HEADER -->
+  <header class="topo" id="topo">
+    <div class="wrap topo__in">
+      <a class="topo__logo" href="#inicio" aria-label="{{NOME}} – página inicial">
+        <picture>
+          <source srcset="/assets/img/logo-horizontal-360.avif" type="image/avif">
+          <img src="/assets/img/logo-horizontal-360.webp" width="360" height="135" alt="{{NOME}} – Nutricionista materno-infantil">
+        </picture>
+      </a>
+      <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="sr-only">Abrir menu</span><span class="burger" aria-hidden="true"></span>
+      </button>
+      <nav class="topo__nav" id="menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#atendimento">Atendimento</a></li>
+          <li><a href="#escolas">Escolas</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn--rosa btn--sm" href="{{WA_CLINICO}}" target="_blank" rel="noopener" data-track="cta_whatsapp_click" data-frente="clinico" data-local="header">Agendar consulta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- 2. HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="wrap hero__in">
+        <div class="hero__txt">
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#i-morango"/></svg> Da gestação à infância</p>
+          <h1 id="hero-titulo">Nutricionista materno-infantil em {{CIDADE}}: <span class="realce">alimentação leve e sem brigas</span>, da gestação à infância</h1>
+          <p class="hero__sub">Eu ajudo gestantes, mães e pais a alimentar os pequenos com segurança e sem culpa: da barriga à introdução alimentar, passando pela fase do "não quero". E levo a nutrição para dentro das escolas brincando.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--rosa" href="{{WA_CLINICO}}" target="_blank" rel="noopener" data-track="cta_whatsapp_click" data-frente="clinico" data-local="hero">
+              <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Agendar consulta
+            </a>
+            <a class="btn btn--verde" href="#form-escola" data-track="cta_escola_click" data-local="hero">Levar para minha escola</a>
+          </div>
+          <p class="microcopy">Resposta em até 24h úteis · Atendimento online para todo o Brasil</p>
+          <!-- VALIDAR COM A CLIENTE: anos de experiência e formato de atendimento -->
+          <ul class="prova" aria-label="Credenciais">
+            <li><strong>{{CRN}}</strong><span>Registro ativo</span></li>
+            <li><strong>+7 anos</strong><span>na nutrição</span></li>
+            <li><strong>Online</strong><span>e presencial</span></li>
+          </ul>
+        </div>
+        <div class="hero__img">
+          <div class="blob blob--rosa" aria-hidden="true"></div>
+          <picture>
+            <source type="image/avif" srcset="/assets/img/vitoria-hero-420.avif 420w, /assets/img/vitoria-hero-609.avif 609w" sizes="(min-width: 960px) 520px, 92vw">
+            <source type="image/webp" srcset="/assets/img/vitoria-hero-420.webp 420w, /assets/img/vitoria-hero-609.webp 609w" sizes="(min-width: 960px) 520px, 92vw">
+            <img src="/assets/img/vitoria-hero-609.webp" width="609" height="552" fetchpriority="high" decoding="async" alt="Vitória Ribeiro, nutricionista, sorrindo de jaleco branco e mostrando uma fatia de melancia">
+          </picture>
+          <span class="selo" aria-hidden="true"><span class="script">Vitória Ribeiro</span>nutri materno-infantil</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SELETOR DE CAMINHO -->
+    <section class="caminho" aria-labelledby="caminho-titulo">
+      <div class="wrap">
+        <h2 id="caminho-titulo" class="sr-only">Como posso ajudar você?</h2>
+        <div class="caminho__grid">
+          <a class="caminho__card caminho__card--clinico reveal" href="#atendimento" data-track="path_select" data-frente="clinico">
+            <picture>
+              <source srcset="/assets/img/mascote-notebook-188.avif" type="image/avif">
+              <img src="/assets/img/mascote-notebook-188.webp" width="188" height="239" loading="lazy" decoding="async" alt="">
+            </picture>
+            <span>
+              <span class="caminho__tag">Atendimento clínico</span>
+              <strong>Sou mãe, pai ou gestante</strong>
+              <span class="caminho__desc">Gestação, introdução alimentar, seletividade e acompanhamento infantil.</span>
+              <span class="caminho__go">Ver atendimento <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </span>
+          </a>
+          <a class="caminho__card caminho__card--escola reveal" href="#escolas" data-track="path_select" data-frente="escola">
+            <picture>
+              <source srcset="/assets/img/criancas-oficina-497.avif" type="image/avif">
+              <img src="/assets/img/criancas-oficina-497.webp" width="497" height="239" loading="lazy" decoding="async" alt="">
+            </picture>
+            <span>
+              <span class="caminho__tag">Magia de Nutrir</span>
+              <strong>Sou escola, instituição ou evento</strong>
+              <span class="caminho__desc">Oficinas lúdicas, palestras para pais, cardápio escolar e eventos.</span>
+              <span class="caminho__go">Ver projetos <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DORES → SOLUÇÃO (clínico) -->
+    <section class="dores secao" id="atendimento" aria-labelledby="dores-titulo">
+      <div class="wrap">
+        <div class="titulo-secao">
+          <p class="eyebrow">Atendimento clínico</p>
+          <h2 id="dores-titulo">Hora de comer não precisa ser hora de brigar</h2>
+          <p class="entidade">Vitória Ribeiro é nutricionista materno-infantil ({{CRN}}) em {{CIDADE}}, com atendimento presencial e online para gestantes, bebês e crianças de 0 a 12 anos.</p>
+        </div>
+        <div class="dores__grid">
+          <ul class="dores__lista" role="list">
+            <li class="reveal"><span class="dor">"Meu filho recusa quase tudo e só aceita os mesmos alimentos."</span><span class="sol">Investigamos o porquê da recusa e criamos estratégias graduais, sem forçar e sem chantagem.</span></li>
+            <li class="reveal"><span class="dor">"Não sei por onde começar a introdução alimentar."</span><span class="sol">Plano passo a passo para os 6 meses: o que oferecer, textura, quantidade e segurança contra engasgo.</span></li>
+            <li class="reveal"><span class="dor">"Estou grávida e cada pessoa me diz uma coisa sobre o que comer."</span><span class="sol">Orientação baseada em evidência para a gestação e a amamentação, adaptada à sua rotina.</span></li>
+            <li class="reveal"><span class="dor">"Tenho dúvidas se meu filho está crescendo e ganhando peso como deveria."</span><span class="sol">Acompanhamento com curvas de crescimento e ajustes que respeitam o apetite da criança.</span></li>
+          </ul>
+          <aside class="dores__card reveal" aria-label="Uma palavra para você">
+            <picture>
+              <source srcset="/assets/img/mascote-duvida-183.avif" type="image/avif">
+              <img src="/assets/img/mascote-duvida-183.webp" width="183" height="160" loading="lazy" decoding="async" alt="">
+            </picture>
+            <p><strong>Você não está fazendo nada de errado.</strong> Fases de recusa são comuns e o caminho é feito de pequenos passos, no tempo de cada família.</p>
+            <a class="btn btn--rosa btn--block" href="{{WA_CLINICO}}" target="_blank" rel="noopener" data-track="cta_whatsapp_click" data-frente="clinico" data-local="dores">
+              <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Conversar com a Vitória
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVIÇOS CLÍNICOS -->
+    <section class="servicos secao secao--creme" aria-labelledby="servicos-titulo">
+      <div class="wrap">
+        <div class="titulo-secao">
+          <p class="eyebrow">Como posso ajudar</p>
+          <h2 id="servicos-titulo">Cuidado nutricional em cada fase</h2>
+        </div>
+        <div class="cards4">
+          <article class="card reveal">
+            <span class="card__ic card__ic--rosa"><svg aria-hidden="true"><use href="#i-gestante"/></svg></span>
+            <h3>Pré-natal nutricional</h3>
+            <p>Alimentação na gestação e na amamentação: ganho de peso adequado, suplementação orientada, enjoos e preparo para o pós-parto.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__ic card__ic--pessego"><svg aria-hidden="true"><use href="#i-colher"/></svg></span>
+            <h3>Introdução alimentar e BLW</h3>
+            <p>Começar com segurança aos 6 meses, seja com papinhas, BLW ou o método participativo. Com cortes, texturas e prevenção de engasgo.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__ic card__ic--amarelo"><svg aria-hidden="true"><use href="#i-prato"/></svg></span>
+            <h3>Seletividade alimentar</h3>
+            <p>Para a criança que come pouca variedade ou recusa grupos inteiros. Estratégias práticas para a mesa da família, sem pressão.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__ic card__ic--azul"><svg aria-hidden="true"><use href="#i-cresc"/></svg></span>
+            <h3>Acompanhamento infantil</h3>
+            <p>Consultas de 0 a 12 anos: crescimento, lancheira, rotina alimentar, alergias e intolerâncias com orientação médica.</p>
+          </article>
+        </div>
+
+        <div class="passos" aria-labelledby="passos-titulo">
+          <h3 id="passos-titulo">Como funciona</h3>
+          <!-- VALIDAR COM A CLIENTE: fluxo e prazos -->
+          <ol>
+            <li class="reveal"><span class="n" aria-hidden="true">1</span><strong>Você chama no WhatsApp</strong><span>Conta rapidinho o que está acontecendo e escolhe online ou presencial.</span></li>
+            <li class="reveal"><span class="n" aria-hidden="true">2</span><strong>Primeira consulta</strong><span>Escuta da história, da rotina e do jeito de comer de cada um.</span></li>
+            <li class="reveal"><span class="n" aria-hidden="true">3</span><strong>Plano sob medida</strong><span>Orientações claras e possíveis, com materiais de apoio para casa.</span></li>
+            <li class="reveal"><span class="n" aria-hidden="true">4</span><strong>Acompanhamento</strong><span>Retornos para ajustar o plano e celebrar cada conquista.</span></li>
+          </ol>
+        </div>
+
+        <!-- Formulário clínico -->
+        <div class="form-bloco form-bloco--clinico" id="form-clinico">
+          <div class="form-bloco__txt">
+            <h3>Prefere que eu te chame?</h3>
+            <p>Preencha em 30 segundos. Ao enviar, sua mensagem abre pronta no WhatsApp.</p>
+            <ul class="checks" role="list">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Resposta em até 24h úteis</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Atendimento online para todo o Brasil</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Sem compromisso</li>
+            </ul>
+          </div>
+          <form class="lead" data-frente="clinico" novalidate>
+            <div class="campo">
+              <label for="c-nome">Seu nome</label>
+              <input id="c-nome" name="nome" type="text" autocomplete="name" required minlength="2">
+              <p class="erro" id="c-nome-erro" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+              <label for="c-whats">WhatsApp</label>
+              <input id="c-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" required data-mask="tel">
+              <p class="erro" id="c-whats-erro" aria-live="polite"></p>
+            </div>
+            <div class="campo-linha">
+              <div class="campo">
+                <label for="c-para">Para quem é?</label>
+                <select id="c-para" name="para_quem" required>
+                  <option value="">Selecione</option>
+                  <option>Gestante</option>
+                  <option>Bebê</option>
+                  <option>Criança</option>
+                </select>
+                <p class="erro" id="c-para-erro" aria-live="polite"></p>
+              </div>
+              <div class="campo" data-show-when="para_quem:Bebê,Criança" hidden>
+                <label for="c-idade">Idade da criança</label>
+                <input id="c-idade" name="idade" type="text" placeholder="Ex.: 8 meses">
+              </div>
+            </div>
+            <div class="campo">
+              <label for="c-dif">Principal dificuldade</label>
+              <select id="c-dif" name="dificuldade" required>
+                <option value="">Selecione</option>
+                <option>Alimentação na gestação/amamentação</option>
+                <option>Introdução alimentar</option>
+                <option>Recusa ou seletividade alimentar</option>
+                <option>Peso e crescimento</option>
+                <option>Outra</option>
+              </select>
+              <p class="erro" id="c-dif-erro" aria-live="polite"></p>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="c-site">Não preencha</label><input id="c-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="campo campo--check">
+              <input id="c-lgpd" name="lgpd" type="checkbox" required>
+              <label for="c-lgpd">Concordo em ser contatada(o) e com o uso dos meus dados para o atendimento, conforme a <a href="/politica-de-privacidade.html">Política de Privacidade</a>.</label>
+              <p class="erro" id="c-lgpd-erro" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--rosa btn--block" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Enviar pelo WhatsApp</button>
+            <div class="obrigado" hidden tabindex="-1">
+              <p class="obrigado__t">Prontinho, obrigada! 🍓</p>
+              <p>Sua mensagem abriu no WhatsApp. É só tocar em <strong>enviar</strong> por lá. Eu respondo em até 24h úteis.</p>
+              <a class="btn btn--ghost btn--sm" data-wa-fallback href="{{WA_CLINICO}}" target="_blank" rel="noopener">Não abriu? Toque aqui</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MAGIA DE NUTRIR (escolas) -->
+    <section class="escolas secao" id="escolas" aria-labelledby="escolas-titulo">
+      <div class="wrap">
+        <div class="titulo-secao">
+          <p class="eyebrow eyebrow--verde">Magia de Nutrir · Escolas e eventos</p>
+          <h2 id="escolas-titulo">Educação nutricional que as crianças <span class="realce realce--amarelo">querem provar</span></h2>
+          <p class="entidade">O Magia de Nutrir é o projeto de educação alimentar da nutricionista Vitória Ribeiro para escolas, CEIs e eventos. A base é o Programa NutriCrescer, uma metodologia que usa o brincar como ferramenta de ensino.</p>
+        </div>
+
+        <div class="escolas__grid">
+          <article class="mini reveal"><span class="mini__ic"><svg aria-hidden="true"><use href="#i-oficina"/></svg></span><h3>Oficinas lúdicas</h3><p>Contação de histórias, experiências sensoriais e culinária com alimentos de verdade, por faixa etária.</p></article>
+          <article class="mini reveal"><span class="mini__ic"><svg aria-hidden="true"><use href="#i-palestra"/></svg></span><h3>Palestras para pais e educadores</h3><p>Lancheira saudável, seletividade e como conversar sobre comida sem rótulos de "bom" e "ruim".</p></article>
+          <article class="mini reveal"><span class="mini__ic"><svg aria-hidden="true"><use href="#i-cardapio"/></svg></span><h3>Cardápio escolar</h3><p>Assessoria para cardápios equilibrados, atrativos e adequados a cada idade.</p></article>
+          <article class="mini reveal"><span class="mini__ic"><svg aria-hidden="true"><use href="#i-horta"/></svg></span><h3>Horta escolar</h3><p>Do plantio ao prato: as crianças cultivam, colhem e se animam a experimentar.</p></article>
+          <article class="mini reveal"><span class="mini__ic"><svg aria-hidden="true"><use href="#i-evento"/></svg></span><h3>Eventos e datas especiais</h3><p>Semana da alimentação, festas e feiras com atividades que deixam o estande cheio.</p></article>
+        </div>
+
+        <!-- Galeria de atividades: substituir pelos registros reais do @magiadenutrir (com autorização de imagem das crianças) -->
+        <div class="galeria" aria-label="Atividades do Magia de Nutrir">
+          <figure class="galeria__item galeria__item--grande reveal">
+            <picture>
+              <source srcset="/assets/img/criancas-oficina-497.avif" type="image/avif">
+              <img src="/assets/img/criancas-oficina-497.webp" width="497" height="239" loading="lazy" decoding="async" alt="Ilustração de crianças sentadas no chão desenhando e brincando juntas">
+            </picture>
+            <figcaption>Aprender brincando, em grupo</figcaption>
+          </figure>
+          <figure class="galeria__item galeria__item--frutas reveal">
+            <div class="frutas" aria-hidden="true">🍓🍌🍇🥝🍊🍎</div>
+            <!-- VALIDAR COM A CLIENTE: atividade real citada nos materiais do Figma -->
+            <figcaption>"Viagem ao Arco-Íris das Frutas" · NutriCrescer no CEI Vila Progresso</figcaption>
+          </figure>
+          <figure class="galeria__item galeria__item--horta reveal">
+            <div class="frutas" aria-hidden="true">🥕🥦🍅🎃</div>
+            <figcaption>Palitos crocantes: as "espadinhas" da nutrição</figcaption>
+          </figure>
+        </div>
+
+        <!-- Formulário escolas (B2B) -->
+        <div class="form-bloco form-bloco--escola" id="form-escola">
+          <div class="form-bloco__txt">
+            <h3>Solicitar proposta</h3>
+            <p>Conte um pouco sobre sua escola ou evento. Eu monto uma proposta sob medida para a faixa etária e o espaço de vocês.</p>
+            <ul class="checks" role="list">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Proposta em até 48h úteis</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Atividades adaptadas por idade</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Escolas públicas e particulares</li>
+            </ul>
+            <a class="link-ig" href="{{IG_ESCOLAS_URL}}" target="_blank" rel="noopener" data-track="instagram_follow_click" data-perfil="{{IG_ESCOLAS}}"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg> Veja as oficinas no @{{IG_ESCOLAS}}</a>
+          </div>
+          <form class="lead" data-frente="escola" novalidate>
+            <div class="campo-linha">
+              <div class="campo">
+                <label for="e-nome">Seu nome</label>
+                <input id="e-nome" name="nome" type="text" autocomplete="name" required minlength="2">
+                <p class="erro" id="e-nome-erro" aria-live="polite"></p>
+              </div>
+              <div class="campo">
+                <label for="e-cargo">Cargo</label>
+                <input id="e-cargo" name="cargo" type="text" autocomplete="organization-title" placeholder="Ex.: coordenadora" required>
+                <p class="erro" id="e-cargo-erro" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="campo-linha">
+              <div class="campo">
+                <label for="e-inst">Instituição</label>
+                <input id="e-inst" name="instituicao" type="text" autocomplete="organization" required>
+                <p class="erro" id="e-inst-erro" aria-live="polite"></p>
+              </div>
+              <div class="campo">
+                <label for="e-cidade">Cidade</label>
+                <input id="e-cidade" name="cidade" type="text" autocomplete="address-level2" required>
+                <p class="erro" id="e-cidade-erro" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="campo-linha">
+              <div class="campo">
+                <label for="e-alunos">Nº de alunos</label>
+                <select id="e-alunos" name="alunos">
+                  <option value="">Selecione</option>
+                  <option>Até 50</option>
+                  <option>51 a 200</option>
+                  <option>201 a 500</option>
+                  <option>Mais de 500</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="e-int">Interesse</label>
+                <select id="e-int" name="interesse" required>
+                  <option value="">Selecione</option>
+                  <option>Oficina com as crianças</option>
+                  <option>Palestra para pais/educadores</option>
+                  <option>Cardápio escolar</option>
+                  <option>Horta escolar</option>
+                  <option>Evento</option>
+                </select>
+                <p class="erro" id="e-int-erro" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="e-site">Não preencha</label><input id="e-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="campo campo--check">
+              <input id="e-lgpd" name="lgpd" type="checkbox" required>
+              <label for="e-lgpd">Concordo com o uso destes dados para o envio da proposta, conforme a <a href="/politica-de-privacidade.html">Política de Privacidade</a>.</label>
+              <p class="erro" id="e-lgpd-erro" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--verde btn--block" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Solicitar proposta</button>
+            <div class="obrigado" hidden tabindex="-1">
+              <p class="obrigado__t">Recebido, obrigada! 🌱</p>
+              <p>Sua solicitação abriu no WhatsApp. Toque em <strong>enviar</strong> por lá e eu retorno com a proposta em até 48h úteis.</p>
+              <a class="btn btn--ghost btn--sm" data-wa-fallback href="{{WA_ESCOLAS}}" target="_blank" rel="noopener">Não abriu? Toque aqui</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SOBRE -->
+    <section class="sobre secao secao--creme" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="wrap sobre__in">
+        <div class="sobre__img reveal">
+          <div class="blob blob--amarelo" aria-hidden="true"></div>
+          <picture>
+            <source type="image/avif" srcset="/assets/img/vitoria-sobre-360.avif 360w, /assets/img/vitoria-sobre-504.avif 504w" sizes="(min-width: 960px) 420px, 80vw">
+            <source type="image/webp" srcset="/assets/img/vitoria-sobre-360.webp 360w, /assets/img/vitoria-sobre-504.webp 504w" sizes="(min-width: 960px) 420px, 80vw">
+            <img src="/assets/img/vitoria-sobre-504.webp" width="504" height="622" loading="lazy" decoding="async" alt="Vitória Ribeiro sentada em uma escadaria, de camisa branca e calça jeans, sorrindo">
+          </picture>
+        </div>
+        <div class="sobre__txt">
+          <p class="eyebrow">Sobre mim</p>
+          <h2 id="sobre-titulo">Oi, eu sou a <span class="script script--grande">Vitória</span></h2>
+          <p class="entidade">Vitória Ribeiro é nutricionista materno-infantil ({{CRN}}), técnica em nutrição pela ETEC e graduada em Nutrição, com mais de 7 anos de atuação na área.</p>
+          <p>Meu trabalho é ajudar famílias a viver a alimentação com mais leveza, sem abrir mão do prazer de comer bem. Acredito que comida boa pode ser deliciosa, divertida e possível na rotina real, com criança no colo e tudo.</p>
+          <p>Fora do consultório, criei o <strong>Magia de Nutrir</strong>: levo a educação alimentar para escolas com histórias, brincadeiras e horta, porque criança aprende fazendo.</p>
+          <!-- VALIDAR COM A CLIENTE: formação completa, instituição da graduação e especializações -->
+          <ul class="formacao" role="list">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Graduação em Nutrição · [instituição]</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Técnica em Nutrição e Dietética · ETEC</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> [Especialização em nutrição materno-infantil]</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> {{CRN}}</li>
+          </ul>
+          <p class="assinatura script" aria-hidden="true">Vitória Ribeiro</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PROVA SOCIAL -->
+    <section class="depo secao" id="depoimentos" aria-labelledby="depo-titulo">
+      <div class="wrap">
+        <div class="titulo-secao">
+          <p class="eyebrow">Quem já passou por aqui</p>
+          <h2 id="depo-titulo">Famílias e escolas que confiam</h2>
+        </div>
+        <!-- VALIDAR COM A CLIENTE: inserir somente depoimentos reais, com autorização por escrito de quem escreveu.
+             CFN: sem antes/depois, sem promessa de resultado. Os textos abaixo são marcadores de lugar, não depoimentos. -->
+        <div class="depo__grid">
+          <figure class="depo__card reveal">
+            <blockquote><p>[Depoimento real de uma mãe sobre a introdução alimentar. Inserir após autorização.]</p></blockquote>
+            <figcaption><strong>[Nome]</strong> · mãe do [nome], [idade]</figcaption>
+          </figure>
+          <figure class="depo__card reveal">
+            <blockquote><p>[Depoimento real de uma família sobre seletividade alimentar. Inserir após autorização.]</p></blockquote>
+            <figcaption><strong>[Nome]</strong> · [relação]</figcaption>
+          </figure>
+          <figure class="depo__card depo__card--escola reveal">
+            <blockquote><p>[Depoimento real da coordenação de uma escola parceira sobre a oficina. Inserir após autorização.]</p></blockquote>
+            <figcaption><strong>[Nome]</strong> · [cargo], [escola]</figcaption>
+          </figure>
+        </div>
+        <!-- VALIDAR COM A CLIENTE: confirmar parceria e trocar por logos autorizados -->
+        <ul class="parceiros" aria-label="Escolas e instituições parceiras" role="list">
+          <li>CEI Vila Progresso</li>
+          <li>[Escola parceira]</li>
+          <li>[Escola parceira]</li>
+          <li>[Evento parceiro]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. INSTAGRAM -->
+    <section class="insta secao secao--creme" id="instagram" aria-labelledby="insta-titulo">
+      <div class="wrap">
+        <div class="titulo-secao">
+          <p class="eyebrow">Conteúdo gratuito toda semana</p>
+          <h2 id="insta-titulo">Siga no Instagram</h2>
+        </div>
+        <div class="insta__grid">
+          <article class="perfil perfil--clinico reveal">
+            <header class="perfil__topo">
+              <picture>
+                <source srcset="/assets/img/logo-morango-160.avif" type="image/avif">
+                <img class="perfil__avatar" src="/assets/img/logo-morango-160.webp" width="160" height="193" loading="lazy" decoding="async" alt="">
+              </picture>
+              <div>
+                <h3>@{{IG_CLINICO}}</h3>
+                <p>Gestação, introdução alimentar e dicas para a mesa da família.</p>
+              </div>
+              <a class="btn btn--rosa btn--sm" href="{{IG_CLINICO_URL}}" target="_blank" rel="noopener" data-track="instagram_follow_click" data-perfil="{{IG_CLINICO}}"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg> Seguir</a>
+            </header>
+            <!-- Substituir os quadros por imagens exportadas dos posts recentes (1080×1080, otimizadas em AVIF/WebP) -->
+            <ul class="posts" role="list">
+              <li><a href="{{IG_CLINICO_URL}}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="post post--rosa" data-track="instagram_follow_click" data-perfil="{{IG_CLINICO}}"><span>Evite intervalos longos entre as refeições</span></a></li>
+              <li><a href="{{IG_CLINICO_URL}}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="post post--pessego" data-track="instagram_follow_click" data-perfil="{{IG_CLINICO}}"><span>Introdução alimentar: por onde começar?</span></a></li>
+              <li><a href="{{IG_CLINICO_URL}}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="post post--foto" data-track="instagram_follow_click" data-perfil="{{IG_CLINICO}}">
+                <picture><source srcset="/assets/img/vitoria-retrato-480.avif" type="image/avif"><img src="/assets/img/vitoria-retrato-480.webp" width="480" height="364" loading="lazy" decoding="async" alt=""></picture>
+              </a></li>
+            </ul>
+          </article>
+          <article class="perfil perfil--escola reveal">
+            <header class="perfil__topo">
+              <span class="perfil__avatar perfil__avatar--magia" aria-hidden="true">✨</span>
+              <div>
+                <h3>@{{IG_ESCOLAS}}</h3>
+                <p>Oficinas, histórias e brincadeiras de educação nutricional nas escolas.</p>
+              </div>
+              <a class="btn btn--verde btn--sm" href="{{IG_ESCOLAS_URL}}" target="_blank" rel="noopener" data-track="instagram_follow_click" data-perfil="{{IG_ESCOLAS}}"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg> Seguir</a>
+            </header>
+            <ul class="posts" role="list">
+              <li><a href="{{IG_ESCOLAS_URL}}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="post post--verde" data-track="instagram_follow_click" data-perfil="{{IG_ESCOLAS}}"><span>Palitos crocantes: as espadinhas da nutrição</span></a></li>
+              <li><a href="{{IG_ESCOLAS_URL}}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="post post--amarelo" data-track="instagram_follow_click" data-perfil="{{IG_ESCOLAS}}"><span>Limão: um toque de frescor e vitamina C</span></a></li>
+              <li><a href="{{IG_ESCOLAS_URL}}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="post post--azul" data-track="instagram_follow_click" data-perfil="{{IG_ESCOLAS}}"><span>Arco-íris das frutas no prato</span></a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ: respostas com resposta direta na 1ª frase (40–60 palavras). O JSON-LD FAQPage é gerado daqui no build. -->
+    <section class="faq secao" id="faq" aria-labelledby="faq-titulo">
+      <div class="wrap faq__in">
+        <div class="titulo-secao titulo-secao--esq">
+          <p class="eyebrow">Dúvidas frequentes</p>
+          <h2 id="faq-titulo">Perguntas que as famílias e escolas mais fazem</h2>
+          <p>Não achou a sua? <a href="{{WA_DUVIDA}}" target="_blank" rel="noopener" data-track="cta_whatsapp_click" data-frente="duvida" data-local="faq">Pergunte no WhatsApp</a>.</p>
+        </div>
+        <div class="faq__lista">
+          <details class="faq-item">
+            <summary>Quando começar a introdução alimentar do bebê?</summary>
+            <div class="faq-a"><p>A introdução alimentar deve começar por volta dos 6 meses, quando o bebê mostra sinais de prontidão: senta com pouco apoio, sustenta a cabeça e demonstra interesse pela comida. Antes disso, o leite materno ou a fórmula supre as necessidades. A consulta ajuda a planejar texturas, alimentos e segurança.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>A Vitória Ribeiro atende online?</summary>
+            <!-- VALIDAR COM A CLIENTE: local do atendimento presencial -->
+            <div class="faq-a"><p>Sim, a nutricionista Vitória Ribeiro atende online para todo o Brasil e também presencialmente em {{CIDADE}}. A consulta online é feita por videochamada, com o mesmo cuidado da presencial: avaliação da rotina, plano alimentar personalizado e materiais de apoio enviados depois do encontro.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>A consulta aceita plano de saúde?</summary>
+            <!-- VALIDAR COM A CLIENTE: política de convênios e reembolso -->
+            <div class="faq-a"><p>O atendimento é particular, mas é emitido recibo para você solicitar reembolso ao seu plano de saúde, caso ele ofereça essa cobertura. Vale consultar o seu convênio sobre as regras de reembolso para consultas com nutricionista antes de agendar. As formas de pagamento são informadas pelo WhatsApp.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Como funciona a primeira consulta?</summary>
+            <!-- VALIDAR COM A CLIENTE: duração e etapas -->
+            <div class="faq-a"><p>A primeira consulta é uma conversa completa sobre a história de saúde, a rotina e os hábitos alimentares da gestante ou da criança. Depois, a Vitória Ribeiro monta um plano com orientações práticas e possíveis para a família. Os retornos servem para ajustar o plano e acompanhar a evolução.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Meu filho come pouquíssimos alimentos. É seletividade alimentar?</summary>
+            <div class="faq-a"><p>Pode ser seletividade alimentar quando a criança aceita uma lista muito pequena de alimentos, recusa grupos inteiros ou fica muito ansiosa com comidas novas. Recusas pontuais são comuns na infância. Só uma avaliação individual diferencia uma fase passageira de uma seletividade que precisa de acompanhamento nutricional.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>O que é BLW e ele é seguro?</summary>
+            <div class="faq-a"><p>BLW (Baby-Led Weaning) é uma forma de introdução alimentar em que o próprio bebê leva os alimentos à boca com as mãos, em pedaços adequados. Ele pode ser seguro quando há sinais de prontidão, cortes corretos e supervisão constante. Também dá para combinar BLW com colher, no método participativo.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Por que fazer acompanhamento nutricional na gestação?</summary>
+            <div class="faq-a"><p>O acompanhamento nutricional na gestação ajuda a manter um ganho de peso adequado, orientar a suplementação junto com o obstetra e lidar com enjoos, azia e desejos. Ele também prepara a mãe para a amamentação. O plano respeita a rotina, as preferências e a cultura alimentar de cada gestante.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Como funciona a oficina de alimentação na escola?</summary>
+            <!-- VALIDAR COM A CLIENTE: duração, nº de turmas e materiais -->
+            <div class="faq-a"><p>A oficina do Magia de Nutrir é uma atividade lúdica de educação alimentar conduzida pela nutricionista Vitória Ribeiro na própria escola. Ela inclui contação de histórias, experiências com alimentos e brincadeiras adaptadas à faixa etária. O formato segue o Programa NutriCrescer e é combinado com a coordenação antes.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Quais idades a nutricionista atende?</summary>
+            <div class="faq-a"><p>A Vitória Ribeiro atende gestantes, mulheres no pós-parto e amamentação, bebês e crianças de 0 a 12 anos. Nas escolas, as oficinas do Magia de Nutrir são adaptadas da educação infantil ao ensino fundamental. Também há palestras para pais, mães e educadores sobre alimentação infantil.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Como agendar uma consulta ou pedir uma proposta?</summary>
+            <div class="faq-a"><p>Para agendar uma consulta ou pedir uma proposta para escola, basta chamar no WhatsApp ou preencher um dos formulários desta página. A mensagem já chega pronta e a resposta sai em até 24 horas úteis, com os horários disponíveis ou os próximos passos da proposta.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CTA FINAL -->
+    <section class="final secao" id="contato" aria-labelledby="final-titulo">
+      <div class="wrap final__in">
+        <div class="final__txt">
+          <h2 id="final-titulo">Vamos deixar a hora da comida mais leve?</h2>
+          <p>Escolha o caminho e fale direto comigo. Sem robô, sem formulário longo.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--branco" href="{{WA_CLINICO}}" target="_blank" rel="noopener" data-track="cta_whatsapp_click" data-frente="clinico" data-local="final"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Agendar consulta</a>
+            <a class="btn btn--verde" href="{{WA_ESCOLAS}}" target="_blank" rel="noopener" data-track="cta_whatsapp_click" data-frente="escola" data-local="final">Proposta para escola</a>
+          </div>
+          <p class="microcopy microcopy--claro">Resposta em até 24h úteis · {{HORARIO_EXIBICAO}}</p>
+        </div>
+        <picture class="final__img">
+          <source type="image/avif" srcset="/assets/img/mascote-celular-280.avif 280w, /assets/img/mascote-celular-452.avif 452w" sizes="(min-width: 960px) 360px, 60vw">
+          <img class="flutua" src="/assets/img/mascote-celular-452.webp" srcset="/assets/img/mascote-celular-280.webp 280w, /assets/img/mascote-celular-452.webp 452w" sizes="(min-width: 960px) 360px, 60vw" width="452" height="456" loading="lazy" decoding="async" alt="Ilustração 3D da Vitória segurando o celular e apontando para a tela">
+        </picture>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <div class="rodape__marca">
+        <picture>
+          <source srcset="/assets/img/logo-vertical-240.avif" type="image/avif">
+          <img src="/assets/img/logo-vertical-240.webp" width="240" height="274" loading="lazy" decoding="async" alt="{{NOME}} – Nutricionista materno-infantil">
+        </picture>
+      </div>
+      <address class="rodape__nap">
+        <!-- NAP: manter idêntico ao schema e ao Google Perfil da Empresa -->
+        <strong>{{NOME}} · Nutricionista Materno-Infantil</strong>
+        <span>{{CRN}}</span>
+        <span>{{LOCAL}} · atendimento presencial e online</span>
+        <a href="tel:{{TEL_E164}}">{{TELEFONE_EXIBICAO}}</a>
+        <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+        <span>{{HORARIO_EXIBICAO}}</span>
+      </address>
+      <nav class="rodape__links" aria-label="Redes e links">
+        <a href="{{IG_CLINICO_URL}}" target="_blank" rel="noopener" data-track="instagram_follow_click" data-perfil="{{IG_CLINICO}}"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg> @{{IG_CLINICO}}</a>
+        <a href="{{IG_ESCOLAS_URL}}" target="_blank" rel="noopener" data-track="instagram_follow_click" data-perfil="{{IG_ESCOLAS}}"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg> @{{IG_ESCOLAS}}</a>
+        <a href="{{TIKTOK_URL}}" target="_blank" rel="noopener">TikTok</a>
+        <a href="{{LINKEDIN}}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+      </nav>
+    </div>
+    <p class="rodape__copy">© {{ANO}} {{NOME}} · Nutrição Materno-Infantil. Este site tem caráter informativo e não substitui a consulta individual.</p>
+  </footer>
+
+  <!-- 13. MOBILE: barra fixa + botão flutuante -->
+  <div class="barra-mobile" aria-label="Ações rápidas">
+    <a class="btn btn--verde-escuro" href="{{WA_DUVIDA}}" target="_blank" rel="noopener" data-track="cta_whatsapp_click" data-frente="duvida" data-local="barra"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
+    <a class="btn btn--rosa" href="{{WA_CLINICO}}" target="_blank" rel="noopener" data-track="cta_whatsapp_click" data-frente="clinico" data-local="barra">Agendar consulta</a>
+  </div>
+  <a class="wa-float" href="{{WA_DUVIDA}}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-track="cta_whatsapp_click" data-frente="duvida" data-local="flutuante"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+  <div class="cookies" hidden role="region" aria-label="Aviso de cookies">
+    <p>Usamos cookies de medição (Google Analytics) para melhorar o site. <a href="/politica-de-privacidade.html">Saiba mais</a>.</p>
+    <div><button type="button" class="btn btn--ghost btn--sm" data-consent="no">Recusar</button><button type="button" class="btn btn--rosa btn--sm" data-consent="yes">Aceitar</button></div>
+  </div>
+
+  <script>window.SITE = {{CONFIG_JSON}};</script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

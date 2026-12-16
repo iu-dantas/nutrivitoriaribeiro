@@ -1,0 +1,29 @@
+# {{NOME}} · Nutricionista Materno-Infantil
+
+> {{NOME}} é nutricionista materno-infantil ({{CRN}}) em {{LOCAL}}, Brasil. Atende gestantes, mulheres na amamentação, bebês e crianças de 0 a 12 anos, presencialmente em {{CIDADE}} e online para todo o Brasil. Também conduz o Magia de Nutrir, um projeto de educação alimentar e nutricional lúdica para escolas, CEIs e eventos, baseado no Programa NutriCrescer.
+
+## Atendimento clínico
+- Pré-natal nutricional: alimentação na gestação e na amamentação.
+- Introdução alimentar e BLW: início aos 6 meses, texturas, cortes e prevenção de engasgo.
+- Seletividade alimentar infantil: estratégias graduais, sem pressão, para crianças que aceitam poucos alimentos.
+- Acompanhamento nutricional infantil (0 a 12 anos): crescimento, rotina e lancheira.
+
+## Magia de Nutrir (escolas e eventos)
+- Oficinas lúdicas com contação de histórias e experiências com alimentos.
+- Palestras para pais e educadores.
+- Assessoria de cardápio escolar.
+- Horta escolar.
+- Atividades para eventos e datas comemorativas.
+
+## Contato
+- WhatsApp: {{TELEFONE_EXIBICAO}} ({{WA_LINK}})
+- E-mail: {{EMAIL}}
+- Horário: {{HORARIO_EXIBICAO}}
+- Instagram (atendimento clínico): {{IG_CLINICO_URL}}
+- Instagram (escolas, Magia de Nutrir): {{IG_ESCOLAS_URL}}
+
+## Links
+- [Site]({{SITE_URL}}/)
+- [Atendimento clínico]({{SITE_URL}}/#atendimento)
+- [Escolas]({{SITE_URL}}/#escolas)
+- [Perguntas frequentes]({{SITE_URL}}/#faq)
