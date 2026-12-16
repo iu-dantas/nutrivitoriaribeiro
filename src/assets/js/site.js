@@ -76,6 +76,8 @@
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     rev.forEach((el) => io.observe(el));
   } else rev.forEach((el) => el.classList.add('in'));
+  // Segurança: nunca deixar conteúdo invisível se o observer falhar
+  setTimeout(() => rev.forEach((el) => el.classList.add('in')), 2500);
 
   /* ---------- Formulários → WhatsApp ---------- */
   const maskTel = (v) => {
